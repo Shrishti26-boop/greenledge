@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Sell Credits | CarbonChain</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  {% include 'navbar.html' %}
+
+  <section class="sell-section">
+    <h1>Sell Your Carbon Credits</h1>
+    <form method="POST" enctype="multipart/form-data">
+      <label>Credit Type:</label>
+      <input type="text" name="type" required>
+
+      <label>Quantity:</label>
+      <input type="number" name="quantity" min="1" required>
+
+      <label>Price per Credit (Tokens):</label>
+      <input type="number" name="price" min="1" required>
+
+      <label>Expiry Date:</label>
+      <input type="date" name="expiry" required>
+
+      <label>Upload Verification Proof:</label>
+      <input type="file" name="proof" accept=".pdf,.png,.jpg" required>
+
+      <button type="submit" class="btn-primary">Submit for Verification</button>
+    </form>
+
+    <h2>Listed Credits</h2>
+    <table class="styled-table">
+      <tr>
+        <th>Type</th>
+        <th>Quantity</th>
+        <th>Price</th>
+        <th>Status</th>
+      </tr>
+      {% for credit in user_credits %}
+      <tr>
+        <td>{{ credit.type }}</td>
+        <td>{{ credit.quantity }}</td>
+        <td>{{ credit.price }}</td>
+        <td>{{ credit.status }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+  </section>
+
+  {% include 'footer.html' %}
+</body>
+</html>

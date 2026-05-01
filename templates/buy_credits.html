@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Buy Credits | CarbonChain</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  {% include 'navbar.html' %}
+
+  <section class="buy-section">
+    <h1>Buy Verified Carbon Credits</h1>
+    <p>Choose from available listings below.</p>
+
+    <div class="credit-list">
+      {% for credit in credits %}
+      <div class="credit-card">
+        <h3>{{ credit.project_name }}</h3>
+        <p>Type: {{ credit.type }}</p>
+        <p>Price: {{ credit.price }} Tokens</p>
+        <input type="number" min="1" placeholder="Quantity" class="input-field">
+        <button class="btn-primary">Buy Now</button>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  {% include 'footer.html' %}
+</body>
+</html>

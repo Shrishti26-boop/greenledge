@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🤖 AI Chatbot</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='chatbot.css') }}" />
+</head>
+
+<body>
+  <div class="chat-container">
+  <div class="chat-header">
+    <h2>AI Chatbot</h2>
+  </div>
+
+  <div id="chat-box" class="chat-box"></div>
+
+  <div class="input-area">
+    <input type="text" id="user-input" placeholder="Type your message..." />
+    <button id="send-btn">Send</button>
+  </div>
+</div>
+
+<script>
+  const chatBox  = document.getElementById("chat-box");
+  const userInput = document.getElementById("user-input");
+  const sendBtn  = document.getElementById("send-btn");
+
+  // ==========================
+  //  SIMPLE FAQ KNOWLEDGE BASE
+  // ==========================
+  const QA = {
+    // Basics
+    "what is a carbon credit": "A carbon credit is a certificate for 1 tonne of CO₂ (or equivalent) reduced or removed compared to a baseline.",
+    "what are carbon credits": "Carbon credits represent 1 metric ton of CO₂e reductions or removals that are verified under a standard.",
+    "how do carbon credits work": "Projects that reduce or remove emissions generate credits; companies buy and retire them to compensate their own emissions.",
+    "difference between carbon credit and offset": "A credit is the unit (1 tCO₂e); an offset is the act of using credits to compensate your own emissions.",
+    "why do carbon credits exist": "They create a financial incentive to reduce or remove emissions by paying projects for each verified tonne.",
+    "who issues carbon credits": "Independent standards such as Verra, Gold Standard and others issue credits after verifying project results.",
+    "what does co2e mean": "CO₂e means 'carbon dioxide equivalent' and lets different greenhouse gases be expressed on a common scale.",
+    "what is additionality": "Additionality means the reductions or removals would not have happened without the carbon finance from credits.",
+    "what is permanence": "Permanence is how long the carbon benefit lasts without being reversed, for example in forestry projects.",
+    "what is leakage": "Leakage is when emissions increase outside the project boundary because of the project activity.",
+
+    // Markets
+    "what is carbon market": "A carbon market is a system where carbon credits or allowances can be bought and sold.",
+    "types of carbon markets": "Broadly there are two types: compliance markets and voluntary markets.",
+    "what is compliance carbon market": "Compliance markets are created by law or regulation, such as cap‑and‑trade systems like the EU ETS.",
+    "what is voluntary carbon market": "The voluntary market is where companies or individuals buy credits voluntarily to offset emissions beyond legal requirements.",
+    "vcms meaning": "VCM stands for Voluntary Carbon Market, where credits are traded outside mandatory schemes.",
+    "how big is voluntary carbon market": "The voluntary market is a multi‑billion‑dollar market and is expected to keep growing toward 2030.",
+    "who buys carbon credits": "Buyers include corporations, governments, SMEs and individuals who want to offset or finance climate projects.",
+    "who sells carbon credits": "Sellers are project developers, aggregators and sometimes landowners who generate verified reductions or removals.",
+    "what is carbon trading": "Carbon trading is the buying and selling of credits or allowances to meet compliance targets or voluntary goals.",
+    "spot vs forward carbon credits": "Spot deals sell issued credits now; forward deals sell future credits from projects that will issue later.",
+
+    // Project types
+    "types of carbon projects": "Common project types include forestry, renewables, cookstoves, waste management, agriculture and engineered removals.",
+    "what is redd": "REDD+ are forest projects that avoid deforestation and forest degradation and earn credits by protecting carbon stocks.",
+    "what is afforestation": "Afforestation/reforestation projects plant or restore forests to remove CO₂ from the atmosphere.",
+    "what are renewable energy credits": "These come from wind, solar, hydro or biomass projects that displace fossil fuel‑based power.",
+    "what are cookstove projects": "Efficient cookstove projects reduce fuel use and indoor air pollution, cutting CO₂ and black carbon.",
+    "what are landfill gas projects": "Landfill gas projects capture methane from waste sites and either burn it or use it for energy.",
+    "what is blue carbon": "Blue carbon projects protect or restore coastal ecosystems such as mangroves and seagrasses that store carbon.",
+    "what is soil carbon project": "Soil carbon projects pay farmers to adopt regenerative practices that increase soil organic carbon.",
+    "what is biochar": "Biochar projects lock carbon into stable charcoal‑like material that can be added to soils.",
+    "what is direct air capture": "DAC projects use machines to pull CO₂ directly from the air and store it securely underground or in products.",
+
+    // Quality & integrity
+    "what is high quality carbon credit": "High‑quality credits are additional, correctly quantified, independently verified and have low risk of reversal or harm.",
+    "what are verification standards": "Verification standards set rules for quantification and monitoring; examples include Verra VCS and Gold Standard.",
+    "what is double counting": "Double counting is when the same emission reduction is claimed by more than one entity; markets try to prevent this.",
+    "why are some credits cheap": "Cheaper credits often have older vintages, simpler methodologies or lower demand from buyers.",
+    "why are some credits expensive": "Premium prices usually reflect higher integrity, removals, co‑benefits or strong buyer demand.",
+    "what are co benefits": "Co‑benefits are extra social or environmental benefits like biodiversity, jobs or health improvements.",
+    "what is core carbon principle": "Core Carbon Principles are criteria intended to define high‑integrity credits in the voluntary market.",
+    "what is vintage year": "The vintage is the year in which the emission reduction or removal actually occurred.",
+    "what is credit retirement": "Retiring a credit means permanently removing it from the registry so it can only be used once.",
+    "how to know if credit is verified": "Verified credits appear on public registries with unique IDs, serial numbers and documentation.",
+
+    // Buying & selling
+    "how can i buy carbon credits": "You can buy credits through marketplaces, brokers or directly from project developers or platforms like CarbonChain.",
+    "how can i sell carbon credits": "To sell, you must own verified credits in a registry account and then transfer them to a buyer under a contract.",
+    "where are carbon credits stored": "Credits are recorded in electronic registries run by standard bodies or independent registry operators.",
+    "what is a registry": "A registry tracks issuance, ownership transfers and retirement of each carbon credit.",
+    "how does pricing of carbon credits work": "Prices follow supply and demand and depend on project type, quality, location, standard and co‑benefits.",
+    "how much does one carbon credit cost": "In the voluntary market prices can range from a few dollars to hundreds of dollars per tonne for removals.",
+    "can individuals buy credits": "Yes, individuals can buy credits through retail websites or apps and retire them for personal emissions.",
+    "what is otc carbon trade": "OTC (over‑the‑counter) trades are negotiated directly between buyer and seller instead of on an exchange.",
+    "what fees are involved": "Fees may include registry fees, brokerage fees, platform fees and sometimes sales commissions.",
+    "how long does a transaction take": "Simple spot trades can close within days; more complex deals or forwards can take weeks or months.",
+
+    // Corporate use cases
+    "how do companies use carbon credits": "Companies use credits to compensate residual emissions while they reduce their own footprint internally.",
+    "what is net zero": "Net zero means a company reduces its emissions deeply and uses removals credits for any remaining residual emissions.",
+    "what is carbon neutral": "Carbon neutral usually means emissions in a period are balanced by purchasing and retiring offsets.",
+    "should companies rely only on offsets": "Best practice is to prioritize real emissions reductions first and use offsets only for what remains.",
+    "are carbon credits greenwashing": "They can be misused, but when high‑integrity credits are combined with real reductions, they can support climate action.",
+    "what is science based target": "Science‑based targets align corporate emission reductions with pathways that limit global warming.",
+    "how do credits support sdgs": "Many projects contribute to SDGs through clean energy access, job creation, health and ecosystem protection.",
+    "what reports mention credits": "Companies often disclose credit use in sustainability reports, CDP responses or climate transition plans.",
+    "what is article 6": "Article 6 of the Paris Agreement provides rules for international carbon markets and credit transfers between countries.",
+    "what is corresponding adjustment": "A corresponding adjustment is an accounting change countries make to avoid double counting when credits move across borders.",
+
+    // Risks & controversies
+    "what are risks of carbon credits": "Risks include over‑crediting, non‑permanence, social impacts, legal uncertainty and reputational concerns.",
+    "why do people criticise carbon credits": "Critics worry they can delay direct decarbonisation or that some projects do not deliver real climate benefits.",
+    "how to manage project risk": "Use strong standards, independent verification, buffers for reversals and robust monitoring.",
+    "what is over crediting": "Over‑crediting happens when a project issues more credits than the real climate impact justifies.",
+    "what if forest burns": "High‑integrity forest programs use buffer pools and monitoring to replace credits if reversals occur.",
+    "can credits be cancelled by regulators": "Regulation can change eligible credits for certain claims or compliance schemes, which adds policy risk.",
+    "what legal documents are needed": "Transactions usually use emission reduction purchase agreements (ERPAs) or similar contracts.",
+    "what is additional risk": "Additionality risk is the chance that a project might have happened anyway without carbon finance.",
+    "how to check project documents": "You can read project design documents, monitoring reports and verification statements on registries.",
+    "what is reputational risk": "If credits are low‑quality, buyers may face criticism for relying on them for climate claims.",
+
+    // Trading & investing
+    "can i trade carbon credits like stocks": "Some exchanges and platforms list carbon instruments, but credits are not exactly like equities.",
+    "what are carbon futures": "Carbon futures are contracts to buy or sell allowances or credits at a later date for a set price.",
+    "what is eu ets": "The EU ETS is the European Union Emissions Trading System, the largest compliance cap‑and‑trade market.",
+    "what moves carbon prices": "Prices react to policy changes, energy markets, supply of credits, demand from buyers and market sentiment.",
+    "is investing in carbon credits risky": "Yes, prices are volatile and policy or integrity issues can move markets a lot.",
+    "what is liquidity": "Liquidity is how easily you can buy or sell credits without moving the price too much.",
+    "can carbon credits expire": "Some schemes or contracts have expiry rules or vintage limits for what credits can be used.",
+    "what are allowances": "Allowances are permits to emit under compliance schemes; they are similar but not the same as voluntary credits.",
+    "what is a broker": "A broker helps match buyers and sellers and charges a fee or spread for arranging trades.",
+    "what is a carbon exchange": "A carbon exchange is a platform where standardized carbon products are traded like other commodities.",
+
+    // CarbonChain / platform‑style questions
+    "what is carbonchain": "CarbonChain here is your demo platform for transparent tokenised carbon credit trading and analytics.",
+    "how to use marketplace": "Go to Marketplace, browse verified projects, choose a credit and follow the buy flow.",
+    "how do i see my balance": "Open your Dashboard or Wallet page to see credits owned, total traded and wallet balance.",
+    "can i sell credits on carbonchain": "Yes, in the Sell Credits section you can list or transfer your tokenised credits to other users.",
+    "where do stats come from": "Stats are based on on‑chain token balances and sample data for your demo environment.",
+    "how do i contact support": "Use the Contact page form in the navigation bar and the team will get back to you.",
+    "what blockchain do you use": "The demo uses an EVM‑compatible chain (like Ganache) to mint and transfer carbon tokens.",
+    "what is tokenized carbon credit": "It is a digital token on blockchain that represents one carbon credit in your system.",
+    "how is transparency improved": "Every token transfer is recorded on‑chain so trades can be audited and traced.",
+    "how are prices predicted": "Prediction data in this demo is sample data that imitates market forecasts for education."
+  };
+
+  function getAnswer(message) {
+    const text = message.toLowerCase().trim();
+    // simple substring match
+    for (const key in QA) {
+      if (text.includes(key)) return QA[key];
+    }
+    return "Sorry, I know only common questions about carbon credits, markets and this platform. Try asking about basics, project types, buying, selling or risks.";
+  }
+
+  function addMessage(sender, text) {
+    const div = document.createElement("div");
+    div.className = sender === "user" ? "user-msg" : "bot-msg";
+    div.textContent = (sender === "user" ? "You: " : "Bot: ") + text;
+    chatBox.appendChild(div);
+    chatBox.scrollTop = chatBox.scrollHeight;
+  }
+
+  function sendMessage() {
+    const msg = userInput.value.trim();
+    if (!msg) return;
+    addMessage("user", msg);
+    userInput.value = "";
+
+    const reply = getAnswer(msg);
+    setTimeout(() => addMessage("bot", reply), 250);
+  }
+
+  sendBtn.addEventListener("click", sendMessage);
+  userInput.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") sendMessage();
+  });
+
+  // initial greeting
+  addMessage("bot", "Hi! Ask me anything about carbon credits, carbon markets, projects, buying, selling or the CarbonChain platform.");
+</script>
+
+</body>
+</html>

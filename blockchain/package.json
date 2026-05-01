@@ -1,0 +1,35 @@
+{
+  "name": "blockchain",
+  "version": "1.0.0",
+  "description": "Carbon Credit Blockchain Project",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "compile": "npx hardhat compile",
+    "deploy": "node scripts/deploy.js",
+    "clean": "npx hardhat clean",
+    "test": "npx hardhat test"
+  },
+  "author": "Shrishti Singh",
+  "license": "ISC",
+  "devDependencies": {
+    "@nomicfoundation/hardhat-network-helpers": "^1.0.9",
+    "@nomicfoundation/hardhat-toolbox": "^3.0.0",
+    "@nomicfoundation/hardhat-verify": "^1.0.2",
+    "@typechain/ethers-v6": "^0.4.3",
+    "@typechain/hardhat": "^8.0.3",
+    "@types/chai": "^4.3.10",
+    "@types/mocha": "^10.0.10",
+    "chai": "^4.3.7",
+    "hardhat": "^2.27.0",
+    "hardhat-gas-reporter": "^1.0.10",
+    "solidity-coverage": "^0.8.16",
+    "ts-node": "^10.9.2",
+    "typechain": "^8.3.2",
+    "typescript": "^5.3.3"
+  },
+  "dependencies": {
+    "@openzeppelin/contracts": "^5.4.0",
+    "dotenv": "^16.3.1"
+  }
+}

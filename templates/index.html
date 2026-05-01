@@ -1,0 +1,175 @@
+{% extends "base.html" %}
+{% block title %}Home - CarbonChain{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+  <div class="hero-text">
+    <h1>Transparent Carbon Credit Trading </h1>
+    <p>Empowering sustainability with transparency, trust, and traceability.</p>
+    <div class="hero-buttons">
+      <a href="{{ url_for('about') }}"><button class="btn-primary">Learn More</button></a>
+      <a href="{{ url_for('marketplace') }}"><button class="btn-secondary">Explore Marketplace</button></a>
+      <button class="btn-secondary" id="livePricesBtn">Today's Live Carbon Prices</button>
+    </div>
+  </div>
+</section>
+
+
+
+
+<section class="highlights">
+  <h2>🌿 Platform Highlights</h2>
+  <div class="highlight-cards">
+    
+    <div class="card">
+      <h3>📘 About Us</h3>
+      <p>Learn how CarbonChain promotes sustainable growth using blockchain.</p>
+      <a href="/about">Read More →</a>
+    </div>
+
+    <div class="card">
+      <h3>⚙️ How It Works</h3>
+      <p>Understand our process — from emission reporting to verified credits.</p>
+      <a href="/how_it_works">View Steps →</a>
+    </div>
+
+    <div class="card">
+      <h3>🛒 Marketplace</h3>
+      <p>Trade verified carbon credits in a transparent ecosystem.</p>
+      <a href="/marketplace">Go to Market →</a>
+    </div>
+
+    <div class="card">
+      <h3>📏 Carbon Calculator</h3>
+      <p>Estimate your carbon footprint and offset it easily.</p>
+      <a href="/calculator">Try Now →</a>
+    </div>
+
+    <div class="card">
+      <h3>📞 Contact Us</h3>
+      <p>Have questions or need help? Get in touch with our team.</p>
+      <a href="/contact">Contact →</a>
+    </div>
+
+  </div>
+</section>
+
+
+<a href="{{ url_for('chatbot_page') }}" class="chat-fab" target="_blank" title="Open AI Chatbot">
+
+  💬
+
+</a>
+
+<section id="stats" class="stats">
+  <div class="stat-card">
+    <h2>2,350+</h2>
+    <p>Total Carbon Credits Traded</p>
+  </div>
+  <div class="stat-card">
+    <h2>120+</h2>
+    <p>Verified Projects</p>
+  </div>
+  <div class="stat-card">
+    <h2>98%</h2>
+    <p>Blockchain Transparency</p>
+  </div>
+</section>
+
+
+<!-- ⚙️ Key Features Section -->
+<section id="key-features" class="features">
+  <h2>Our Key Features</h2>
+  <div class="feature-grid">
+    <div class="feature-card">
+      <h3>Transparency</h3>
+      <p>All carbon credits are verifiable on the blockchain, ensuring accountability.</p>
+    </div>
+    <div class="feature-card">
+      <h3>Blockchain</h3>
+      <p>Immutable smart contracts guarantee fair trading and traceability.</p>
+    </div>
+    <div class="feature-card">
+      <h3>Sustainability</h3>
+      <p>Supporting real, impactful environmental projects worldwide.</p>
+    </div>
+  </div>
+</section>
+<div id="livePricesPopup" class="popup-overlay" style="display:none;">
+  <div class="popup-content">
+    <span class="popup-close" id="closePopup">&times;</span>
+    <h2>Today's Live Carbon Prices</h2>
+    <img src="{{ url_for('static', filename='images/live_carbon_prices.png') }}" 
+         alt="Today's live carbon prices" 
+         style="max-width:100%; border-radius:10px;">
+  </div>
+</div>
+
+
+
+<section id="testimonials" class="testimonials">
+  <h2>What Our Partners Say</h2>
+  <div class="testimonial-card">
+    <p>“A revolutionary platform making carbon trading truly transparent.”</p>
+    <span>– GreenFuture Foundation</span>
+  </div>
+  <div class="testimonial-card">
+    <p>“Blockchain brings trust to sustainability. This is the future.”</p>
+    <span>– EcoChain Alliance</span>
+  </div>
+</section>
+
+
+
+<section class="quick-links">
+  <h2>Explore More</h2>
+  <div class="link-buttons">
+    <a href="{{ url_for('about') }}" class="btn-explore">About Us</a>
+    <a href="{{ url_for('how_it_works') }}" class="btn-explore">How It Works</a>
+    <a href="{{ url_for('marketplace') }}" class="btn-explore">Marketplace</a>
+    <a href="{{ url_for('calculator') }}" class="btn-explore">Credit Calculator</a>
+    <a href="{{ url_for('contact') }}" class="btn-explore">Contact Us</a>
+  </div>
+</section>
+
+<!--  Firebase SDK -->
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
+  import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-auth.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyCtmhjLaCGVw1zUrx1QFjVKQGoLH-Iadc0",
+    authDomain: "greenlegde.firebaseapp.com",
+    projectId: "greenlegde",
+    storageBucket: "greenlegde.firebasestorage.app",
+    messagingSenderId: "950315426127",
+    appId: "1:950315426127:web:7bbd94633bfe75f504e53a",
+    measurementId: "G-WDFTBEX5TQ"
+  };
+ 
+
+  // Initialize Firebase
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+</script>
+<script>
+  const liveBtn = document.getElementById("livePricesBtn");
+  const popup = document.getElementById("livePricesPopup");
+  const closePopup = document.getElementById("closePopup");
+
+  liveBtn.addEventListener("click", () => {
+    popup.style.display = "flex";
+  });
+
+  closePopup.addEventListener("click", () => {
+    popup.style.display = "none";
+  });
+
+  popup.addEventListener("click", (e) => {
+    if (e.target === popup) {
+      popup.style.display = "none";
+    }
+  });
+</script>
+{% endblock %}

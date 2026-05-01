@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="{{ url_for('static', filename='contact.css') }}">
+  <title>Contact Us | Carbon Credit Platform</title>
+</head>
+<body>
+  <header>
+    <h1>Contact & Support</h1>
+  </header>
+
+  <div class="container">
+    <h2>We’re here to help!</h2>
+    <form method="post" action="/contact">
+      <input type="text" name="name" placeholder="Your Name" required><br>
+      <input type="email" name="email" placeholder="Your Email" required><br>
+      <textarea name="message" rows="4" placeholder="Your Message"></textarea><br>
+      <button type="submit">Send Message</button>
+    </form>
+    <p>Email: support@carbonchain.com | Phone: +91-98765-43210</p>
+  </div>
+</body>
+</html>

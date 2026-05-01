@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Admin Panel{% endblock %}
+
+{% block content %}
+<section class="admin-dashboard">
+  <h1>🛠 Admin Dashboard</h1>
+
+  <div class="stats">
+    <div class="card">
+      <h3>Total Users</h3>
+      <p>{{ total_users }}</p>
+    </div>
+    <div class="card">
+      <h3>Verified Credits</h3>
+      <p>{{ verified_credits }}</p>
+    </div>
+    <div class="card">
+      <h3>Pending Verifications</h3>
+      <p>{{ pending_verifications }}</p>
+    </div>
+  </div>
+
+  <h2>User List</h2>
+  <table border="1" cellpadding="8">
+    <tr><th>Email</th><th>UID</th><th>Action</th></tr>
+    {% for user in users %}
+    <tr>
+      <td>{{ user.email }}</td>
+      <td>{{ user.uid }}</td>
+      <td>
+        <form action="/delete_user/{{ user.uid }}" method="post">
+          <button type="submit">Delete</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+</section>
+
+<style>
+.admin-dashboard { padding:2rem; }
+.stats { display:flex; gap:1rem; margin-bottom:2rem; }
+.card { background:#f2f2f2; padding:1rem 2rem; border-radius:10px; }
+button { background:#e63946; color:white; border:none; padding:5px 10px; border-radius:5px; cursor:pointer; }
+</style>
+{% endblock %}

@@ -1,0 +1,44 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>User Dashboard | GreenLedge</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
+</head>
+<body>
+  {% include 'navbar.html' %}
+
+  <section class="dashboard">
+    <h1>Welcome, {{ user.name }}</h1>
+    <p class="subtext">Manage your carbon credits, wallet, and emissions here.</p>
+
+    <div class="dashboard-summary">
+      <div class="card">
+        <h3>Credits Owned</h3>
+        <p>{{ user.credits_owned }}</p>
+      </div>
+      <div class="card">
+        <h3>Total Traded</h3>
+        <p>{{ user.total_traded }}</p>
+      </div>
+      <div class="card">
+        <h3>Wallet Balance</h3>
+        <p>{{ user.wallet_balance }} Tokens</p>
+      </div>
+    </div>
+
+    <div class="quick-links">
+      <h2>Quick Actions</h2>
+      <div class="link-buttons">
+        <a href="{{ url_for('buy_credits') }}" class="btn-explore">Buy Credits</a>
+        <a href="{{ url_for('sell_credits') }}" class="btn-explore">Sell Credits</a>
+        <a href="{{ url_for('report_emission') }}" class="btn-explore">Report Emission</a>
+        <a href="{{ url_for('wallet') }}" class="btn-explore">Wallet</a> 
+      </div>
+    </div>
+  </section>
+
+  {% include 'footer.html' %}
+</body>
+</html>

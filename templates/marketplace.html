@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="{{ url_for('static', filename='market.css') }}">
+  <title>Marketplace | Carbon Credit Trading</title>
+</head>
+<body>
+  <header>
+    <h1>Carbon Credit Marketplace</h1>
+  </header>
+
+  <div class="filter-bar">
+    <input type="text" placeholder="Search project...">
+    <select>
+      <option>All Regions</option>
+      <option>Asia</option>
+      <option>Europe</option>
+    </select>
+    <select>
+      <option>All Types</option>
+      <option>Renewable Energy</option>
+      <option>Reforestation</option>
+    </select>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h3>GreenForest Project</h3>
+      <p>Reforestation | India</p>
+      <p>Price: 15 USD / credit</p>
+      <a href="/login" class="btn">Buy Credit</a>
+    </div>
+    <div class="card">
+      <h3>SolarRise Project</h3>
+      <p>Renewable Energy | Germany</p>
+      <p>Price: 12 USD / credit</p>
+      <a href="/login" class="btn">Buy Credit</a>
+    </div>
+  </div>
+</body>
+</html>

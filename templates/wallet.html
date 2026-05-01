@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Wallet | CarbonChain</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  {% include 'navbar.html' %}
+
+  <section class="wallet">
+    <h1>My Wallet</h1>
+
+    <div class="wallet-info">
+      <p><strong>Wallet Address:</strong> {{ wallet.address }}</p>
+      <p><strong>Token Balance:</strong> {{ wallet.token_balance }}</p>
+      <p><strong>Carbon Credits:</strong> {{ wallet.credit_balance }}</p>
+    </div>
+
+    <div class="wallet-actions">
+      <button class="btn-primary">Deposit</button>
+      <button class="btn-secondary">Withdraw</button>
+      <a href="#" class="btn-explore">View on Explorer</a>
+    </div>
+
+    <h2>Transaction History</h2>
+    <table class="styled-table">
+      <tr>
+        <th>Date</th>
+        <th>Type</th>
+        <th>Amount</th>
+        <th>Hash</th>
+      </tr>
+      {% for tx in transactions %}
+      <tr>
+        <td>{{ tx.date }}</td>
+        <td>{{ tx.type }}</td>
+        <td>{{ tx.amount }}</td>
+        <td><a href="{{ tx.hash_url }}" target="_blank">{{ tx.hash }}</a></td>
+      </tr>
+      {% endfor %}
+    </table>
+  </section>
+
+  {% include 'footer.html' %}
+</body>
+</html>

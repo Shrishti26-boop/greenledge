@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Carbon Credit Predictions</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='market.css') }}" />
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+      background: #f5f8fa;
+    }
+    header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+    }
+    .card {
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      padding: 20px;
+      width: 280px;
+      text-align: center;
+    }
+    .btn {
+      display: inline-block;
+      margin-top: 15px;
+      padding: 10px 20px;
+      background-color: #007bff;
+      color: white;
+      text-decoration: none;
+      border-radius: 5px;
+    }
+    .btn:hover {
+      background-color: #0056b3;
+    }
+    .recommended {
+      color: green;
+      font-weight: bold;
+      margin-top: 10px;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Carbon Credit Predictions</h1>
+    <a href="/marketplace" class="btn">Back to Marketplace</a>
+  </header>
+
+  <div class="grid">
+    {% for credit in predictions %}
+      <div class="card">
+        <h3>{{ credit.credit_name or credit.symbol or "Unknown Project" }}</h3>
+        <p>{{ credit.project_type or "Unknown Type" }} | {{ credit.region or "Global" }}</p>
+        <p>Predicted Price: {{ credit.predicted_price or credit.price }} USD / credit</p>
+        {% if credit.predicted_price and credit.predicted_price > 20 %}
+          <span class="recommended">🔥 Recommended to Buy</span>
+        {% endif %}
+        <a href="/login" class="btn">Buy Credit</a>
+      </div>
+    {% else %}
+      <p>No predictions data available at the moment.</p>
+    {% endfor %}
+  </div>
+</body>
+</html>

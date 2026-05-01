@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Emission Report | CarbonChain</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  {% include 'navbar.html' %}
+
+  <section class="report-section">
+    <h1>Submit Emission Report</h1>
+
+    <form method="POST" enctype="multipart/form-data">
+      <label>Emission Source:</label>
+      <input type="text" name="source" required>
+
+      <label>Period:</label>
+      <input type="text" name="period" required>
+
+      <label>CO₂ Emissions (in tonnes):</label>
+      <input type="number" name="co2" min="0" required>
+
+      <label>Upload Report (PDF/CSV):</label>
+      <input type="file" name="report" accept=".pdf,.csv" required>
+
+      <button type="submit" class="btn-primary">Submit for Verification</button>
+    </form>
+
+    <h2>My Submitted Reports</h2>
+    <table class="styled-table">
+      <tr>
+        <th>Source</th>
+        <th>Period</th>
+        <th>CO₂ Amount</th>
+        <th>Status</th>
+      </tr>
+      {% for report in reports %}
+      <tr>
+        <td>{{ report.source }}</td>
+        <td>{{ report.period }}</td>
+        <td>{{ report.co2 }}</td>
+        <td>{{ report.status }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+  </section>
+
+  {% include 'footer.html' %}
+</body>
+</html>

@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% block title %}Sign Up - CarbonChain{% endblock %}
+
+{% block content %}
+<section class="auth-container">
+  <div class="auth-card">
+    <h2>Sign Up</h2>
+    <input type="email" id="signup-email" placeholder="Email" required>
+    <input type="password" id="signup-password" placeholder="Password" required>
+    <button id="signup-btn">Create Account</button>
+    <p>Already have an account? <a href="{{ url_for('login') }}">Login here</a></p>
+  </div>
+</section>
+
+<!-- Firebase Script -->
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
+  import { getAuth, createUserWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-auth.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyCtmhjLaCGVw1zUrx1QFjVKQGoLH-Iadc0",
+    authDomain: "greenlegde.firebaseapp.com",
+    projectId: "greenlegde",
+    storageBucket: "greenlegde.firebasestorage.app",
+    messagingSenderId: "950315426127",
+    appId: "1:950315426127:web:7bbd94633bfe75f504e53a",
+    measurementId: "G-WDFTBEX5TQ"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+
+  document.getElementById("signup-btn").addEventListener("click", () => {
+    const email = document.getElementById("signup-email").value;
+    const password = document.getElementById("signup-password").value;
+
+    createUserWithEmailAndPassword(auth, email, password)
+      .then((userCredential) => {
+        alert("✅ Signup successful! Redirecting to login...");
+        setTimeout(() => {
+          window.location.href = "/login";
+        }, 1500);
+      })
+      .catch((error) => {
+        if (error.code === "auth/email-already-in-use") {
+          alert("⚠️ This email is already registered. Please login instead!");
+          window.location.href = "/login";
+        } else {
+          alert("❌ " + error.message);
+        }
+      });
+  });
+</script>
+
+<style>
+.auth-container {
+  display: flex;
+  justify-content: center;
+  padding: 3rem;
+}
+.auth-card {
+  background: #f8f8f8;
+  padding: 2rem;
+  border-radius: 1rem;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+  width: 280px;
+  text-align: center;
+}
+.auth-card input {
+  display: block;
+  width: 100%;
+  margin: 0.7rem 0;
+  padding: 0.6rem;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+.auth-card button {
+  background: #007b5e;
+  color: white;
+  border: none;
+  padding: 0.7rem 1rem;
+  border-radius: 5px;
+  cursor: pointer;
+  width: 100%;
+}
+.auth-card a {
+  color: #007b5e;
+  text-decoration: none;
+}
+.auth-card a:hover {
+  text-decoration: underline;
+}
+</style>
+{% endblock %}

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="{{ url_for('static', filename='calculator.css') }}">
+  <title>Carbon Credit Calculator</title>
+</head>
+<body>
+  <header>
+    <h1>Carbon Credit Calculator</h1>
+  </header>
+
+  <div class="container">
+    <p>Estimate how many credits you need to offset your annual emissions.</p>
+    <input type="number" id="emission" placeholder="Enter CO₂ emissions (in tonnes)">
+    <br>
+    <button onclick="calculate()">Calculate</button>
+    <div id="result"></div>
+  </div>
+
+  <script>
+    function calculate() {
+      const emission = document.getElementById("emission").value;
+      if (emission > 0) {
+        document.getElementById("result").innerHTML =
+          `You need <strong>${emission}</strong> carbon credits to offset your emissions.`;
+      } else {
+        document.getElementById("result").innerHTML = "Please enter a valid number.";
+      }
+    }
+  </script>
+</body>
+</html>

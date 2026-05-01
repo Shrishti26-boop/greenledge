@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Notifications | CarbonChain</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  {% include 'navbar.html' %}
+
+  <section class="notifications">
+    <h1>Notifications</h1>
+    <div class="notification-list">
+      {% for note in notifications %}
+      <div class="note-card {{ note.type }}">
+        <p>{{ note.message }}</p>
+        <span>{{ note.date }}</span>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  {% include 'footer.html' %}
+</body>
+</html>
